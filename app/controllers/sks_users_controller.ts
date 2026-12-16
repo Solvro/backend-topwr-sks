@@ -39,6 +39,7 @@ export default class SksUsersController {
       // +3 covers possible fallback to the 2nd entry, skipping the current entry,
       // and converting the highest needed index to the required array length
       .limit(trendDelta + 3)
+      .exec()
       .addErrorContext(
         () => `Failed to fetch the latest SKS users for ${currentTime}`,
       );
